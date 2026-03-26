@@ -1,0 +1,562 @@
+// ─── Director Scorecard Data ──────────────────────────────────────────────────
+// Weekly accountability layer — 6-week trend + current week KPIs for 5 team members.
+// Score thresholds: >=80 green (On Track), >=60 amber (Needs Attention), <60 red (Off Target)
+
+export const SCORE_WEEKS = ['Feb 10', 'Feb 17', 'Feb 24', 'Mar 3', 'Mar 10', 'Mar 17'];
+export const CURRENT_WEEK = { start: '2026-03-24', end: '2026-03-30', label: 'Mar 24 – Mar 30, 2026' };
+
+function deriveStatus(score) {
+  if (score >= 80) return 'green';
+  if (score >= 60) return 'amber';
+  return 'red';
+}
+
+// ─── NICK — Sales / Triage ──────────────────────────────────────────────────
+export const nickScorecard = {
+  id: 'nick',
+  name: 'Nick',
+  role: 'Sales / Triage',
+  initials: 'NK',
+  overallScore: 72,
+  prevWeekScore: 70,
+  status: 'amber',
+  summary: 'Nick closed 3 deals this week ($21.4K revenue), 1 ahead of minimum pace. Show rate dipped to 31% — consistently below the 50% improvement target. One founder-assisted close this week needs immediate attention.',
+  topWin: 'Closed 3 deals — $21.4K revenue, above weekly pace',
+  biggestGap: 'Show rate at 31%, still well below 50% target',
+  weeklyScores: [58, 62, 68, 65, 70, 72],
+  kpis: [
+    {
+      name: 'Deals Closed This Week',
+      value: 3,
+      displayValue: '3',
+      target: '2-3 / week',
+      status: 'green',
+      weight: 25,
+      trend: [1, 1, 2, 1, 2, 3],
+      note: 'Based on monthly target of 8-12 new clients. 3 deals puts Nick ahead of minimum pace.',
+    },
+    {
+      name: 'Revenue Closed This Week',
+      value: 21400,
+      displayValue: '$21,400',
+      target: '$25K / week pace',
+      status: 'amber',
+      weight: 20,
+      trend: [6500, 7200, 17000, 7800, 16400, 21400],
+      note: 'Pacing toward $100K monthly target. $21.4K is close but slightly behind $25K weekly pace.',
+    },
+    {
+      name: 'Earnings Pace',
+      value: 10800,
+      displayValue: '$10.8K',
+      target: '$10K-$12K / mo',
+      status: 'green',
+      weight: 15,
+      trend: [7200, 8100, 9400, 8800, 10200, 10800],
+      note: 'Projected monthly earnings based on 12% commission rate. Currently on pace for $10.8K.',
+    },
+    {
+      name: 'Show-Up Rate',
+      value: 31,
+      displayValue: '31%',
+      target: 'Improve toward 50%',
+      status: 'red',
+      weight: 15,
+      trend: [25, 25, 33, 29, 33, 31],
+      note: 'Currently 31% — down from 33% last week. Needs consistent improvement to reach 50% target.',
+    },
+    {
+      name: 'Booked-to-Closed Conversion',
+      value: 43,
+      displayValue: '43%',
+      target: 'Week-over-week improvement',
+      status: 'green',
+      weight: 10,
+      trend: [33, 25, 40, 20, 40, 43],
+      note: 'Trending up — 43% this week vs 40% last week. No hard target yet, directional improvement is the goal.',
+    },
+    {
+      name: 'Referral Entries Logged',
+      value: 83,
+      displayValue: '5 of 6',
+      target: '100% attribution',
+      status: 'amber',
+      weight: 10,
+      trend: [60, 67, 75, 80, 80, 83],
+      note: '5 of 6 referral deals this week have a logged source. 1 missing — Tom Anderson referral unlogged.',
+    },
+    {
+      name: 'Founder-Assisted Closes',
+      value: 1,
+      displayValue: '1',
+      target: '0',
+      status: 'red',
+      weight: 5,
+      trend: [1, 0, 1, 2, 0, 1],
+      note: 'Stephanie Hayes / Keystone Transfer Partners required founder involvement to close. This is Will\'s ejection metric — any involvement is a flag.',
+    },
+  ],
+  activityFeed: [
+    { date: '2026-03-23', action: 'Closed Evergreen REI Services — $6,800 (recurring upsell)', type: 'deal' },
+    { date: '2026-03-20', action: 'Closed Pinnacle Transfers LLC — $9,100 (referral from Lisa Chen)', type: 'deal' },
+    { date: '2026-03-18', action: 'Closed Brian Lopez / Evergreen REI — $6,800', type: 'deal' },
+    { date: '2026-03-22', action: 'Showed: Nicole Pham — follow-up scheduled', type: 'activity' },
+    { date: '2026-03-21', action: 'Showed: Jason Lee — proposal sent', type: 'activity' },
+    { date: '2026-03-20', action: 'Showed: Eric Simmons — high value lead, 2nd call booked', type: 'activity' },
+    { date: '2026-03-19', action: 'Showed: Daniel Ortiz — contract review stage', type: 'activity' },
+    { date: '2026-03-23', action: 'Booked 3 new calls for next week (W. Chang, P. Sharma, A. Williams)', type: 'activity' },
+    { date: '2026-03-19', action: 'Triaged 4 new leads — all qualified', type: 'activity' },
+  ],
+  ceoNotes: [
+    { date: '2026-03-17', author: 'Will Yu', content: 'Nick needs to work on show rate. Talk to Kevin about lead quality from paid channels — are paid leads less likely to show? Consider separate triage flow for paid vs referral leads.' },
+    { date: '2026-03-10', author: 'Will Yu', content: 'Good week on closes. The founder-assisted close with Keystone should not have happened. Nick had the deal — he needs to close without me stepping in.' },
+  ],
+};
+
+// ─── BRIA — Client Success Manager ──────────────────────────────────────────
+export const briaScorecard = {
+  id: 'bria',
+  name: 'Bria',
+  role: 'Client Success Manager',
+  initials: 'BR',
+  rampWeek: 6,
+  rampTotal: 12,
+  overallScore: 74,
+  prevWeekScore: 70,
+  status: 'amber',
+  summary: 'Bria is in week 6 of 12 on ramp. One founder escalation this week for BlueLine Investments — needs coaching on when to escalate vs resolve independently. Response time averaging 52s, improving but still above the 30s target. Onboarding completion is on track.',
+  topWin: 'Onboarding completions hitting 4-day target consistently',
+  biggestGap: '1 founder escalation + response time still above 30s target',
+  weeklyScores: [52, 58, 62, 66, 70, 74],
+  kpis: [
+    {
+      name: 'Founder Escalations',
+      value: 1,
+      displayValue: '1',
+      target: '0',
+      status: 'amber',
+      weight: 25,
+      trend: [3, 2, 2, 1, 1, 1],
+      note: 'BlueLine Investments escalated to Will — client threatening churn. Bria should have handled the first retention call independently. Trending down from 3 in week 1 of ramp.',
+    },
+    {
+      name: 'Red Accounts Resolved',
+      value: 80,
+      displayValue: '4 of 5',
+      target: '100% have resolution plan within 24h',
+      status: 'amber',
+      weight: 20,
+      trend: [50, 60, 67, 75, 75, 80],
+      note: '4 of 5 red accounts have active resolution plans. Cascade Capital (red since Mar 22) still missing a plan — needs attention today.',
+    },
+    {
+      name: 'Average Response Time',
+      value: 52,
+      displayValue: '52s',
+      target: '< 30s office hours',
+      status: 'amber',
+      weight: 20,
+      trend: [90, 82, 74, 68, 58, 52],
+      note: 'Averaging 52 seconds this week, down from 58s last week. Good trajectory — needs to hit 45s to go green. Crisp/A2P verification pending may affect accuracy.',
+    },
+    {
+      name: 'Onboarding Completion Rate',
+      value: 100,
+      displayValue: '3 of 3',
+      target: '100% within 4-day window',
+      status: 'green',
+      weight: 15,
+      trend: [50, 67, 75, 100, 100, 100],
+      note: 'All 3 clients who entered onboarding this week completed within 4-day target. Consistent green for 3 weeks running.',
+    },
+    {
+      name: 'Tickets Resolved',
+      value: 20,
+      displayValue: '7 / avg 20h',
+      target: 'All within 48h',
+      status: 'green',
+      weight: 10,
+      trend: [36, 30, 28, 24, 22, 20],
+      note: '7 tickets resolved this week, average resolution time 20 hours. Well within 48h SLA. Down from 22h last week.',
+    },
+    {
+      name: 'Client Health Improvement',
+      value: 2,
+      displayValue: '+2 net',
+      target: 'Net positive week over week',
+      status: 'green',
+      weight: 10,
+      trend: [-1, 0, 1, 1, 2, 2],
+      note: '3 accounts improved status, 1 declined. Net +2 — green trend maintained for 4 weeks.',
+    },
+  ],
+  activityFeed: [
+    { date: '2026-03-24', action: 'Escalated BlueLine Investments to Will — client threatening churn', type: 'escalation' },
+    { date: '2026-03-23', action: 'Resolved ticket CS-019: Natasha Rivera billing discrepancy', type: 'ticket' },
+    { date: '2026-03-23', action: 'Resolved ticket CS-020: Patrick Saunders onboarding delay', type: 'ticket' },
+    { date: '2026-03-22', action: 'Moved Diana Park from yellow to green — lead avg recovered', type: 'health' },
+    { date: '2026-03-22', action: 'Client check-in with Iris Yamamoto (red) — action plan created', type: 'health' },
+    { date: '2026-03-21', action: 'Onboarding complete: Priya Nair — 3 days (target: 4)', type: 'onboarding' },
+    { date: '2026-03-20', action: 'Resolved 3 tickets — avg resolution time 18h', type: 'ticket' },
+    { date: '2026-03-19', action: 'Triaged 4 leads for Nick (backup triage role)', type: 'activity' },
+  ],
+  ceoNotes: [
+    { date: '2026-03-17', author: 'Will Yu', content: 'Bria is improving steadily. The BlueLine escalation should have been handled independently — she had the context and authority. Coach her on the difference between "I need help" and "I need approval." She doesn\'t need approval.' },
+    { date: '2026-03-10', author: 'Will Yu', content: 'Response time trending in the right direction. The A2P verification issue may be masking better performance. Follow up with Crisp once verified.' },
+  ],
+};
+
+// ─── KEVIN — Media Buyer ────────────────────────────────────────────────────
+export const kevinScorecard = {
+  id: 'kevin',
+  name: 'Kevin',
+  role: 'Media Buyer',
+  initials: 'KV',
+  overallScore: 88,
+  prevWeekScore: 82,
+  status: 'green',
+  summary: 'Kevin is on track. CPA at $240, down from $300 four weeks ago — consistent improvement. Ad spend pacing within 3% of budget. Meta CAPI fully healthy. Attribution gap closing. Main focus: keep driving CPA below $200.',
+  topWin: 'CPA improved to $240, down 20% over 4 weeks',
+  biggestGap: 'CPA still above $200 target — needs another 4-6 weeks at current trajectory',
+  weeklyScores: [65, 70, 72, 78, 82, 88],
+  kpis: [
+    {
+      name: 'Cost Per Appointment',
+      value: 240,
+      displayValue: '$240',
+      target: '< $200',
+      status: 'amber',
+      weight: 30,
+      trend: [340, 330, 310, 300, 295, 240],
+      note: 'Down from $300 four weeks ago. Consistent improvement week-over-week. At this rate, should hit $200 target in 4-6 weeks. Primary KPI — everything else supports this number.',
+    },
+    {
+      name: 'Ad Spend Pacing',
+      value: 97,
+      displayValue: '97% on budget',
+      target: 'Within 5% of monthly budget',
+      status: 'green',
+      weight: 20,
+      trend: [92, 96, 103, 98, 101, 97],
+      note: '$7,717 MTD of $10K budget through day 24. Projected $9,972 end-of-month. Daily burn rate: $322/day. On track.',
+    },
+    {
+      name: 'Lead Volume',
+      value: 14,
+      displayValue: '14 leads',
+      target: 'Pace for 8-12 clients/mo',
+      status: 'green',
+      weight: 15,
+      trend: [9, 10, 11, 12, 13, 14],
+      note: '14 leads this week across all paid channels. At current show/close rates (33% show, 48% close), this supports 2-3 new clients this week. On pace.',
+    },
+    {
+      name: 'Meta CAPI Health',
+      value: 100,
+      displayValue: 'All Active',
+      target: 'All events firing, 80%+ match rate',
+      status: 'green',
+      weight: 15,
+      trend: [80, 85, 90, 95, 100, 100],
+      note: '5 of 6 pipeline events actively firing. Match rate 78-92% across events. "Closed Lost" event still not configured (low priority). No warnings this week.',
+    },
+    {
+      name: 'Attribution Gap',
+      value: 40,
+      displayValue: '40% untracked',
+      target: 'Reduce from 50% toward 10%',
+      status: 'green',
+      weight: 10,
+      trend: [55, 52, 50, 48, 45, 40],
+      note: 'Attribution gap improving — down from 50% to 40% over 6 weeks. Tracking adoption at 68% this week. Projected to hit 90% attribution by June at current velocity.',
+    },
+    {
+      name: 'Campaign Optimization',
+      value: 100,
+      displayValue: 'Active',
+      target: 'Pause CPA > $300, scale CPA < $200',
+      status: 'green',
+      weight: 10,
+      trend: [60, 60, 80, 80, 100, 100],
+      note: 'Best: REI Transfer Retargeting ($413 CPA, 4% CTR) — monitoring. Worst: Video Testimonial ($310 CPL, 0 bookings) — paused this week. Scale recommendation: Lookalike 1% ($436 CPA but strong lead quality).',
+    },
+  ],
+  activityFeed: [
+    { date: '2026-03-24', action: 'Paused Video Testimonial campaign — $310 spent, 0 bookings', type: 'optimization' },
+    { date: '2026-03-23', action: 'Adjusted Lookalike 1% audience — narrowed to 0.5% for cost efficiency', type: 'optimization' },
+    { date: '2026-03-22', action: 'Generated 4 Meta leads, 2 YouTube leads today', type: 'activity' },
+    { date: '2026-03-21', action: 'Weekly spend check: $5,412 MTD — on pace for $9.9K month', type: 'activity' },
+    { date: '2026-03-20', action: 'Resolved CAPI match rate warning on Purchase event — email hashing fixed', type: 'fix' },
+    { date: '2026-03-19', action: 'Launched Discovery Ads test on YouTube — $890 budget', type: 'activity' },
+    { date: '2026-03-18', action: 'Pulled campaign performance report for Q1 retro', type: 'activity' },
+  ],
+  ceoNotes: [
+    { date: '2026-03-17', author: 'Will Yu', content: 'Kevin is doing exactly what I need — steady CPA improvement. The $240 to $200 gap will close. Don\'t change anything about the current optimization cadence. Focus on YouTube ROI next — if YouTube can\'t match Meta\'s CPA by end of Q2, consider reallocating budget.' },
+    { date: '2026-03-10', author: 'Will Yu', content: 'Good work fixing the CAPI match rate issue this week. Attribution gap is closing. Keep pushing tracking adoption — we need 90% attribution to make confident budget decisions.' },
+  ],
+};
+
+// ─── CHRISTIAN — Tech / Onboarding Specialist ───────────────────────────────
+export const christianScorecard = {
+  id: 'christian',
+  name: 'Christian',
+  role: 'Tech / Onboarding',
+  initials: 'CH',
+  overallScore: 91,
+  prevWeekScore: 90,
+  status: 'green',
+  summary: 'Christian is on track. Tech Setup stage averaging 0.8 days — well under 1-day target. All CRM automations healthy. Two ClickUp tasks overdue (non-critical) — needs to close those out by EOW.',
+  topWin: 'Tech Setup averaging 0.8 days — fastest onboarding stage performance since launch',
+  biggestGap: '2 ClickUp tasks overdue — low priority but needs attention for audit compliance',
+  weeklyScores: [80, 84, 82, 88, 90, 91],
+  kpis: [
+    {
+      name: 'Avg Onboarding Time (Tech Setup)',
+      value: 0.8,
+      displayValue: '0.8 days',
+      target: '< 1 day',
+      status: 'green',
+      weight: 35,
+      trend: [1.8, 1.5, 1.6, 1.2, 1.0, 0.8],
+      note: 'Christian\'s Tech Setup stage completing in under 1 day on average. Part of the 4-day total onboarding target. Consistently improving — was 1.8 days 6 weeks ago.',
+    },
+    {
+      name: 'Onboarding Completions',
+      value: 100,
+      displayValue: '3 of 3',
+      target: 'All clients exit Tech Setup same week',
+      status: 'green',
+      weight: 25,
+      trend: [67, 75, 67, 100, 100, 100],
+      note: 'All 3 clients that entered Tech Setup this week exited within the week. No clients stuck in Christian\'s stage.',
+    },
+    {
+      name: 'CRM Automation Health',
+      value: 100,
+      displayValue: '6 of 6 healthy',
+      target: 'All automations running',
+      status: 'green',
+      weight: 20,
+      trend: [83, 83, 100, 83, 100, 100],
+      automations: [
+        { name: 'New lead intake → CRM', status: 'healthy' },
+        { name: 'Onboarding stage transitions', status: 'healthy' },
+        { name: 'Lead scoring automation', status: 'healthy' },
+        { name: 'Client health status sync', status: 'healthy' },
+        { name: 'Booking reminder sequence', status: 'healthy' },
+        { name: 'Invoice generation trigger', status: 'healthy' },
+      ],
+      note: 'All 6 core automations running. No broken workflows this week. Last issue: Lead scoring automation broke W3 Feb, fixed same day.',
+    },
+    {
+      name: 'ClickUp Task Completion',
+      value: 80,
+      displayValue: '8 of 10',
+      target: '90%+ on time',
+      status: 'amber',
+      weight: 10,
+      trend: [70, 78, 80, 85, 90, 80],
+      note: '8 of 10 assigned tasks completed by due date. 2 overdue: "Update Zapier webhook for new form fields" (3 days late, low priority) and "Document CRM field mapping" (1 day late, medium priority).',
+    },
+    {
+      name: 'System Issues Logged',
+      value: 100,
+      displayValue: '2 logged, 2 resolved',
+      target: 'All issues documented in break-fix log',
+      status: 'green',
+      weight: 10,
+      trend: [50, 67, 75, 100, 100, 100],
+      note: '2 system issues this week — both logged and resolved. 1) Zapier webhook timeout for onboarding form (resolved in 2h). 2) CRM duplicate contact merge issue (resolved in 45m). Documentation habit now consistent.',
+    },
+  ],
+  activityFeed: [
+    { date: '2026-03-24', action: 'Tech Setup complete: Jordan Williams — 0.5 days', type: 'onboarding' },
+    { date: '2026-03-23', action: 'Resolved Zapier webhook timeout — onboarding form restored', type: 'fix' },
+    { date: '2026-03-22', action: 'Tech Setup complete: Samantha Reed — 1.0 days', type: 'onboarding' },
+    { date: '2026-03-22', action: 'Fixed CRM duplicate contact merge issue — 45m TTR', type: 'fix' },
+    { date: '2026-03-21', action: 'Tech Setup complete: Derek Okafor — 0.8 days', type: 'onboarding' },
+    { date: '2026-03-20', action: 'Updated booking reminder email sequence — new template live', type: 'activity' },
+    { date: '2026-03-19', action: 'Audited all 6 CRM automations — all passing', type: 'activity' },
+  ],
+  ceoNotes: [
+    { date: '2026-03-17', author: 'Will Yu', content: 'Christian is becoming the most reliable operator on the team. Tech Setup times are excellent. The 2 overdue ClickUp tasks are low priority but set a bad precedent — close them out. Overall, no concerns.' },
+  ],
+};
+
+// ─── READ — Admin / Operations ──────────────────────────────────────────────
+export const readScorecard = {
+  id: 'read',
+  name: 'Read',
+  role: 'Admin / Operations',
+  initials: 'RD',
+  overallScore: 90,
+  prevWeekScore: 92,
+  status: 'green',
+  summary: 'Read completed the full weekly task audit with no unaddressed overdue items. All meeting transcriptions ingested within 24 hours. One booking rescheduled due to an admin error — otherwise clean. Team availability grid updated daily.',
+  topWin: 'Full task audit complete — all overdue items caught and flagged',
+  biggestGap: '1 booking rescheduled due to scheduling error (client call double-booked)',
+  weeklyScores: [85, 82, 88, 86, 92, 90],
+  kpis: [
+    {
+      name: 'Task Audit Completion',
+      value: 100,
+      displayValue: 'Complete',
+      target: 'Full audit weekly, no unaddressed items',
+      status: 'green',
+      weight: 30,
+      trend: [80, 75, 90, 85, 100, 100],
+      note: 'Full audit completed this week. 3 overdue tasks flagged and reassigned. All open tasks have owners and due dates. No orphaned items.',
+    },
+    {
+      name: 'Meeting Transcription Ingestion',
+      value: 100,
+      displayValue: '6 of 6',
+      target: '100% ingested within 24h',
+      status: 'green',
+      weight: 25,
+      trend: [67, 75, 83, 83, 100, 100],
+      note: 'All 6 meetings this week transcribed and action items created in ClickUp within 24 hours. Average: 4.2 hours from meeting to ClickUp task. Best performance to date.',
+    },
+    {
+      name: 'Bookings Accuracy',
+      value: 88,
+      displayValue: '7 of 8',
+      target: '100% accuracy, 0 errors',
+      status: 'amber',
+      weight: 25,
+      trend: [100, 88, 100, 100, 100, 88],
+      note: '7 of 8 bookings accurate. 1 error: Client onboarding call for Jordan Williams was double-booked with CEO hire panel interview — rescheduled to next day. No client impact but protocol violation.',
+    },
+    {
+      name: 'Team Availability Tracking',
+      value: 100,
+      displayValue: '5 of 5 days',
+      target: 'Updated daily',
+      status: 'green',
+      weight: 20,
+      trend: [60, 80, 80, 80, 100, 100],
+      note: 'Team availability grid updated every day this week. All 5 team members\' status current as of each morning standup. Consistent for 2 weeks.',
+    },
+  ],
+  activityFeed: [
+    { date: '2026-03-25', action: 'CEO hire panel interview scheduled — Candidate A at 10am', type: 'booking' },
+    { date: '2026-03-24', action: 'Ingested Weekly Team Sync transcript — 3 action items created', type: 'transcript' },
+    { date: '2026-03-24', action: 'Ingested CEO hire screening transcript — 1 action item created', type: 'transcript' },
+    { date: '2026-03-24', action: 'Weekly task audit complete — 3 overdue items flagged', type: 'audit' },
+    { date: '2026-03-23', action: 'Rescheduled Jordan Williams onboarding call (double-booking error)', type: 'error' },
+    { date: '2026-03-22', action: 'Updated team availability for all 5 members', type: 'activity' },
+    { date: '2026-03-21', action: 'Ingested Sales Pipeline Review transcript — 2 action items', type: 'transcript' },
+    { date: '2026-03-20', action: 'Booked Q1 Retro + Q2 Planning meeting with Will', type: 'booking' },
+  ],
+  ceoNotes: [
+    { date: '2026-03-17', author: 'Will Yu', content: 'Read is running operations cleanly. The booking error is minor but shouldn\'t happen — confirm the calendar management process. Transcription ingestion has improved dramatically. This is exactly what the incoming CEO will need on day one.' },
+    { date: '2026-03-10', author: 'Will Yu', content: 'Good improvement on transcription turnaround. Task audit is now reliable. Next level: start proactively flagging task patterns (e.g., "Christian has been late on 3 of his last 5 ClickUp tasks — flag this in the next sync").' },
+  ],
+};
+
+// ─── DAVIS — Web App / Dev ──────────────────────────────────────────────────
+export const davisScorecard = {
+  id: 'davis',
+  name: 'Davis',
+  role: 'Web App / Dev',
+  initials: 'DV',
+  overallScore: 82,
+  prevWeekScore: 79,
+  status: 'green',
+  summary: 'Davis manages the custom Meta CAPI web app and all development tickets. His resolution time is the primary metric to watch as live integrations come online. System uptime solid at 98.1% — resolution time at 31 days is the area requiring attention.',
+  topWin: 'System uptime holding at 98.1% with 2 open tickets managed',
+  biggestGap: 'Avg ticket resolution at 31 days — more than double the 14-day target',
+  weeklyScores: [72, 74, 76, 78, 79, 82],
+  kpis: [
+    {
+      name: 'Open Dev Tickets',
+      value: 2,
+      displayValue: '2',
+      target: '0',
+      status: 'amber',
+      weight: 35,
+      trend: [5, 4, 4, 3, 3, 2],
+      note: 'Tracks unresolved development tickets. Target is always trending toward zero. 2 open tickets is manageable but each one represents unresolved technical debt.',
+    },
+    {
+      name: 'Avg Ticket Resolution Time',
+      value: 31,
+      displayValue: '31 days',
+      target: '< 14 days',
+      status: 'red',
+      weight: 35,
+      trend: [38, 36, 35, 34, 32, 31],
+      note: 'Average days from ticket opened to resolved. Long resolution times create compounding technical debt. At 31 days — more than double the 14-day target. Improving slowly but needs to accelerate.',
+    },
+    {
+      name: 'System Uptime Contribution',
+      value: 98.1,
+      displayValue: '98.1%',
+      target: '99%+',
+      status: 'amber',
+      weight: 20,
+      trend: [97.2, 97.5, 97.8, 98.0, 98.0, 98.1],
+      note: 'Uptime of the custom Meta CAPI web app Davis maintains. Pulled from System Health integration monitor. At 98.1% — trending in right direction but below 99% target.',
+    },
+    {
+      name: 'ClickUp Task Completion Rate',
+      value: 87,
+      displayValue: '87%',
+      target: '90%+',
+      status: 'amber',
+      weight: 10,
+      trend: [78, 80, 82, 84, 85, 87],
+      note: 'Tasks assigned to Davis completed by due date. At 87% — improving weekly but just below the 90% target threshold.',
+    },
+  ],
+  activityFeed: [
+    { date: '2026-03-24', action: 'Reviewed 2 open dev tickets — prioritization updated in ClickUp', type: 'ticket' },
+    { date: '2026-03-23', action: 'Meta CAPI web app uptime check — all endpoints healthy', type: 'fix' },
+    { date: '2026-03-22', action: 'Deployed minor update to CAPI event mapping — no downtime', type: 'fix' },
+    { date: '2026-03-21', action: 'ClickUp task audit — 3 tasks completed, 1 carried forward', type: 'audit' },
+    { date: '2026-03-20', action: 'System Health integration monitor verified — 98.1% uptime confirmed', type: 'activity' },
+    { date: '2026-03-19', action: 'Investigated ticket #1 root cause — fix in progress', type: 'ticket' },
+  ],
+  ceoNotes: [],
+};
+
+// ─── All Scorecards ─────────────────────────────────────────────────────────
+export const allScorecards = [nickScorecard, briaScorecard, kevinScorecard, christianScorecard, readScorecard, davisScorecard];
+
+// ─── Trend Chart Data (for grouped bar chart on hub) ────────────────────────
+export const weeklyTrendData = SCORE_WEEKS.map((week, i) => ({
+  week,
+  Nick: nickScorecard.weeklyScores[i],
+  Bria: briaScorecard.weeklyScores[i],
+  Kevin: kevinScorecard.weeklyScores[i],
+  Christian: christianScorecard.weeklyScores[i],
+  Read: readScorecard.weeklyScores[i],
+  Davis: davisScorecard.weeklyScores[i],
+}));
+
+// ─── Critical Flags (any red KPIs surfaced as callouts) ─────────────────────
+export function getCriticalFlags() {
+  const flags = [];
+  allScorecards.forEach(sc => {
+    sc.kpis.forEach(kpi => {
+      if (kpi.status === 'red') {
+        flags.push({
+          name: sc.name,
+          kpiName: kpi.name,
+          value: kpi.displayValue,
+          target: kpi.target,
+          note: kpi.note,
+        });
+      }
+    });
+  });
+  return flags;
+}
+
+// ─── Founder Ejection Summary (for weekly report) ───────────────────────────
+export const founderEjectionSummary = {
+  founderAssistedCloses: 1,
+  founderEscalations: 1,
+  ceoHireStatus: 'Recruiting — 2 panel interviews scheduled this week',
+  ejectionScore: 60,
+};
